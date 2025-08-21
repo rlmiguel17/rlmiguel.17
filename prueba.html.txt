@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Corazón que se llena</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #ffe6ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: sans-serif;
+    }
+
+    .cartita_amor {
+      width: 300px;
+      aspect-ratio: 1;
+      position: relative;
+      background: pink;
+      border-radius: 1em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      padding: 20px;
+    }
+
+    .heart-fill {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(to top, hotpink 50%, transparent 50%);
+      mask: url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Heart_icon_red_hollow.svg');
+      -webkit-mask: url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Heart_icon_red_hollow.svg');
+      mask-size: cover;
+      -webkit-mask-size: cover;
+      transition: background-position 1s ease, background 1s ease;
+      margin-bottom: 20px;
+    }
+
+    .heart-fill.filled {
+      background: linear-gradient(to top, hotpink 100%, transparent 0%);
+    }
+
+    .half-heart {
+      width: 100px;
+      height: 100px;
+      margin: 5px;
+      cursor: grab;
+    }
+
+    .half-heart img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+<div class="cartita_amor">
+  <div class="heart-fill" id="mainHeart"></div>
+
+  <div class="half-heart left" draggable="true" id="leftHeart">
+    <img src="https://i.imgur.com/jX5jQzP.png" alt="Spiderman">
+  </div>
+
+  <div class="half-heart right" draggable="true" id="rightHeart">
+    <img src="https://i.imgur.com/Y0vE38R.png" alt="Hello Kitty">
+  </div>
+</div>
+
+<script>
+  const left = document.getElementById("leftHeart");
+  const right = document.getElementById("rightHeart");
+  const heartFill = document.getElementById("mainHeart");
+
+  let leftDropped = false;
+  let rightDropped = false;
+
+  [left, right].forEach((el) => {
+    el.addEventListener("dragend", () => {
+      el.style.position = "absolute";
+      el.style.left = el.id === "leftHeart" ? "40%" : "60%";
+      el.style.top = "65%";
+      el.style.transform = "translate(-50%, -50%)";
+
+      if (el.id === "leftHeart") leftDropped = true;
+      if (el.id === "rightHeart") rightDropped = true;
+
+      if (leftDropped && rightDropped) {
+        heartFill.classList.add("filled");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
